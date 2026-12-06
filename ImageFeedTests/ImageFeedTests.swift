@@ -1,9 +1,4 @@
-//
-//  ImageFeedTests.swift
-//  ImageFeedTests
-//
-//  Created by WizWI on 06.12.2026.
-//
+
 
 import Testing
 @testable import ImageFeed

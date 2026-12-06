@@ -1,9 +1,4 @@
-//
-//  ImageFeedUITests.swift
-//  ImageFeedUITests
-//
-//  Created by WizWI on 06.12.2026.
-//
+
 
 import XCTest
 
