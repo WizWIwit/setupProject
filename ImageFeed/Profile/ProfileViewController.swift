@@ -109,6 +109,6 @@ final class ProfileViewController: UIViewController {
     
     // MARK: - Actions
     @objc private func didTapLogoutButton() {
-        // Логика выхода будет в следующих спринтах
+        // Логика выхода будет в следующих спринтах, полагаю
     }
 }
