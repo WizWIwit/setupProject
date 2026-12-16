@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="7w9-wV-kv3">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -12,12 +13,12 @@
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController title="ImageList" id="BYZ-38-t0r" customClass="ImagesListViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                    <view key="view" contentMode="scaleToFill" misplaced="YES" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="769"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="cE4-aB-9AX">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="769"/>
                                 <color key="backgroundColor" name="YP Black"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="ImagesListCell" rowHeight="200" id="cbP-c7-iFf" customClass="ImagesListCell" customModule="ImageFeed" customModuleProvider="target">
@@ -80,17 +81,142 @@
                             <constraint firstAttribute="trailing" secondItem="cE4-aB-9AX" secondAttribute="trailing" id="lor-sx-PeU"/>
                         </constraints>
                     </view>
+                    <tabBarItem key="tabBarItem" title="" image="ListNoActive" selectedImage="ListActive" id="5qF-ln-cz6"/>
                     <connections>
                         <outlet property="tableView" destination="cE4-aB-9AX" id="y47-T0-WNN"/>
+                        <segue destination="dkk-zq-jh9" kind="presentation" identifier="ShowSingleImage" modalPresentationStyle="fullScreen" id="mAc-Yk-jz0"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="141" y="131"/>
+            <point key="canvasLocation" x="1066.4122137404579" y="130.98591549295776"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="oJH-Zi-gM5">
+            <objects>
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="7w9-wV-kv3" customClass="TabBarController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" translucent="NO" id="Uo9-GN-Fgf">
+                        <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="barTintColor" name="YP Black"/>
+                        <color key="selectedImageTintColor" name="YP White"/>
+                        <tabBarAppearance key="standardAppearance">
+                            <color key="backgroundColor" name="YP Black"/>
+                        </tabBarAppearance>
+                        <tabBarAppearance key="scrollEdgeAppearance">
+                            <color key="backgroundColor" name="YP Black"/>
+                        </tabBarAppearance>
+                    </tabBar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="9kc-HS-9Hs"/>
+                        <segue destination="VMW-7u-aNI" kind="relationship" relationship="viewControllers" id="K5Y-op-bHs"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="YIg-By-O8J" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="139.69465648854961" y="130.98591549295776"/>
+        </scene>
+        <!--Profile View Controller-->
+        <scene sceneID="iMJ-xo-hSz">
+            <objects>
+                <viewController id="VMW-7u-aNI" customClass="ProfileViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" misplaced="YES" id="xEn-g6-sPQ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="769"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="jzN-z5-bAy"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="" image="ProfileNoActive" selectedImage="ProfileActive" id="W3g-7H-FAm"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gvg-e9-3QG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="140" y="-554"/>
+        </scene>
+        <!--Single Image View Controller-->
+        <scene sceneID="ahi-xd-QiF">
+            <objects>
+                <viewController id="dkk-zq-jh9" customClass="SingleImageViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="42c-TT-7KV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3BN-ne-XIK">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="vuw-CY-WOb">
+                                        <rect key="frame" x="0.0" y="0.0" width="1600" height="1059"/>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="vuw-CY-WOb" firstAttribute="bottom" secondItem="hq2-eT-Qcp" secondAttribute="bottom" id="Hwg-yN-3sX"/>
+                                    <constraint firstItem="vuw-CY-WOb" firstAttribute="top" secondItem="hq2-eT-Qcp" secondAttribute="top" id="Myb-BH-xTh"/>
+                                    <constraint firstItem="vuw-CY-WOb" firstAttribute="trailing" secondItem="hq2-eT-Qcp" secondAttribute="trailing" id="czT-bS-Hat"/>
+                                    <constraint firstItem="vuw-CY-WOb" firstAttribute="leading" secondItem="hq2-eT-Qcp" secondAttribute="leading" id="sDd-Ob-naw"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="hq2-eT-Qcp"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="nB2-DD-PNu"/>
+                                <connections>
+                                    <outlet property="delegate" destination="dkk-zq-jh9" id="9hf-wE-SXM"/>
+                                </connections>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b5q-K0-jY9" userLabel="ShareButton">
+                                <rect key="frame" x="171.66666666666666" y="752" width="50" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="50" id="1ox-QJ-nKQ"/>
+                                    <constraint firstAttribute="height" constant="50" id="XF4-d6-aEF"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="Sharing"/>
+                                <connections>
+                                    <action selector="didTapShareButton:" destination="dkk-zq-jh9" eventType="touchUpInside" id="L9C-Ff-3ny"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tKG-7O-Wet" userLabel="BackwardButton">
+                                <rect key="frame" x="8" y="67" width="44" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="XYE-Fh-5Vs"/>
+                                    <constraint firstAttribute="width" constant="44" id="xPu-EA-ILv"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="Backward"/>
+                                <connections>
+                                    <action selector="didTapBackButton" destination="dkk-zq-jh9" eventType="touchUpInside" id="aiW-Lb-vIT"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="YEw-ws-3Kj"/>
+                        <color key="backgroundColor" name="YP Black"/>
+                        <constraints>
+                            <constraint firstItem="3BN-ne-XIK" firstAttribute="leading" secondItem="42c-TT-7KV" secondAttribute="leading" id="1S9-iU-HCQ"/>
+                            <constraint firstItem="3BN-ne-XIK" firstAttribute="top" secondItem="42c-TT-7KV" secondAttribute="top" id="CDv-63-s7D"/>
+                            <constraint firstItem="tKG-7O-Wet" firstAttribute="top" secondItem="YEw-ws-3Kj" secondAttribute="top" constant="8" id="Chk-8U-wtK"/>
+                            <constraint firstItem="b5q-K0-jY9" firstAttribute="centerX" secondItem="YEw-ws-3Kj" secondAttribute="centerX" id="DLA-01-7d8"/>
+                            <constraint firstAttribute="trailing" secondItem="3BN-ne-XIK" secondAttribute="trailing" id="OZ4-bo-4hU"/>
+                            <constraint firstItem="YEw-ws-3Kj" firstAttribute="bottom" secondItem="b5q-K0-jY9" secondAttribute="bottom" constant="16" id="WvM-kq-3Eo"/>
+                            <constraint firstAttribute="bottom" secondItem="3BN-ne-XIK" secondAttribute="bottom" id="dCr-A3-TDC"/>
+                            <constraint firstItem="tKG-7O-Wet" firstAttribute="leading" secondItem="YEw-ws-3Kj" secondAttribute="leading" constant="8" id="hEg-pP-4sp"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="imageView" destination="vuw-CY-WOb" id="HeE-Tg-tqo"/>
+                        <outlet property="scrollView" destination="3BN-ne-XIK" id="yDu-YJ-2K1"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ds6-DN-oh8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1066" y="-544"/>
         </scene>
     </scenes>
     <resources>
         <image name="0" width="1600" height="1059"/>
+        <image name="Backward" width="24" height="24"/>
+        <image name="ListActive" width="30" height="30"/>
+        <image name="ListNoActive" width="30" height="30"/>
+        <image name="ProfileActive" width="30" height="30"/>
+        <image name="ProfileNoActive" width="30" height="30"/>
+        <image name="Sharing" width="50" height="50"/>
         <image name="like_button_on" width="44" height="44"/>
         <namedColor name="YP Black">
             <color red="0.10196078431372549" green="0.10588235294117647" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -98,5 +224,8 @@
         <namedColor name="YP White">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>
