@@ -1,9 +1,4 @@
-//
-//  SceneDelegate.swift
-//  ImageFeed
-//
-//  Created by WizWI on 06.12.2026.
-//
+
 
 import UIKit
 

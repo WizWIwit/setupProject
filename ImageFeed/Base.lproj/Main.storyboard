@@ -3,21 +3,86 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Images List View Controller-->
+        <!--ImageList-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ImagesListViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController title="ImageList" id="BYZ-38-t0r" customClass="ImagesListViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="cE4-aB-9AX">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" name="YP Black"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="ImagesListCell" rowHeight="200" id="cbP-c7-iFf" customClass="ImagesListCell" customModule="ImageFeed" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="200"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="cbP-c7-iFf" id="jAm-o6-34f">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="200"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="6dQ-Ge-B5j">
+                                                    <rect key="frame" x="16" y="4" width="361" height="192"/>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="01 декабря 2026" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uGL-Pq-PGY">
+                                                    <rect key="frame" x="28" y="161.33333333333334" width="337" height="15.666666666666657"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <color key="textColor" name="YP White"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5ru-xS-wgd" userLabel="Like Button">
+                                                    <rect key="frame" x="329" y="15" width="44" height="44"/>
+                                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                    <state key="normal" image="like_button_on"/>
+                                                    <connections>
+                                                        <action selector="likeButtonClicked:" destination="cbP-c7-iFf" eventType="touchUpInside" id="rTm-1z-b8X"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="bottomMargin" secondItem="uGL-Pq-PGY" secondAttribute="bottom" constant="8" id="EYt-no-VF3"/>
+                                                <constraint firstAttribute="trailing" secondItem="6dQ-Ge-B5j" secondAttribute="trailing" constant="16" id="JYk-VX-zqm"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="5ru-xS-wgd" secondAttribute="trailing" id="PKQ-ek-drQ"/>
+                                                <constraint firstAttribute="bottom" secondItem="6dQ-Ge-B5j" secondAttribute="bottom" constant="4" id="Qua-i8-Msa"/>
+                                                <constraint firstItem="uGL-Pq-PGY" firstAttribute="leading" secondItem="jAm-o6-34f" secondAttribute="leadingMargin" constant="8" id="TeE-nC-dIS"/>
+                                                <constraint firstItem="5ru-xS-wgd" firstAttribute="top" secondItem="jAm-o6-34f" secondAttribute="topMargin" id="WrP-21-2cQ"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="uGL-Pq-PGY" secondAttribute="trailing" constant="8" id="X23-98-NMd"/>
+                                                <constraint firstItem="6dQ-Ge-B5j" firstAttribute="leading" secondItem="jAm-o6-34f" secondAttribute="leading" constant="16" id="iDZ-gL-Z55"/>
+                                                <constraint firstItem="6dQ-Ge-B5j" firstAttribute="top" secondItem="jAm-o6-34f" secondAttribute="top" constant="4" id="kJa-76-zPc"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="cellImage" destination="6dQ-Ge-B5j" id="C9W-GY-riF"/>
+                                            <outlet property="dateLabel" destination="uGL-Pq-PGY" id="xbP-hU-Mou"/>
+                                            <outlet property="likeButton" destination="5ru-xS-wgd" id="xCK-an-Djc"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="BYZ-38-t0r" id="xuF-fu-u9p"/>
+                                    <outlet property="delegate" destination="BYZ-38-t0r" id="hUB-5H-7J8"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="YP Black"/>
+                        <constraints>
+                            <constraint firstItem="cE4-aB-9AX" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="4Fo-Jm-FFx"/>
+                            <constraint firstAttribute="bottom" secondItem="cE4-aB-9AX" secondAttribute="bottom" id="5f5-W1-uAe"/>
+                            <constraint firstItem="cE4-aB-9AX" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="WND-9h-ibR"/>
+                            <constraint firstAttribute="trailing" secondItem="cE4-aB-9AX" secondAttribute="trailing" id="lor-sx-PeU"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="tableView" destination="cE4-aB-9AX" id="y47-T0-WNN"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
@@ -25,8 +90,13 @@
         </scene>
     </scenes>
     <resources>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
+        <image name="0" width="1600" height="1059"/>
+        <image name="like_button_on" width="44" height="44"/>
+        <namedColor name="YP Black">
+            <color red="0.10196078431372549" green="0.10588235294117647" blue="0.13333333333333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="YP White">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>
